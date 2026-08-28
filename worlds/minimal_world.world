@@ -10,93 +10,100 @@
       <uri>model://sun</uri>
     </include>
 
+    <!-- 外墙：北 -->
     <model name="wall_north">
       <static>true</static>
-      <pose>0 7 1 0 0 0</pose>
+      <pose>0 3.5 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>20.0 0.2 2</size></box></geometry>
+          <geometry><box><size>10.0 0.2 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>20.0 0.2 2</size></box></geometry>
+          <geometry><box><size>10.0 0.2 2</size></box></geometry>
           <material><ambient>0.6 0.6 0.6 1</ambient></material>
         </visual>
       </link>
     </model>
 
-  <model name="wall_south">
+    <!-- 外墙：南 -->
+    <model name="wall_south">
       <static>true</static>
-      <pose>0 -7 1 0 0 0</pose>
+      <pose>0 -3.5 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>20.0 0.2 2</size></box></geometry>
+          <geometry><box><size>10.0 0.2 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>20.0 0.2 2</size></box></geometry>
+          <geometry><box><size>10.0 0.2 2</size></box></geometry>
           <material><ambient>0.6 0.6 0.6 1</ambient></material>
         </visual>
       </link>
     </model>
-    
+
+    <!-- 外墙：东 -->
     <model name="wall_east">
       <static>true</static>
-      <pose>10 0 1 0 0 0</pose>
+      <pose>5 0 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>0.2 14.2 2</size></box></geometry>
+          <geometry><box><size>0.2 7.2 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 14.2 2</size></box></geometry>
+          <geometry><box><size>0.2 7.2 2</size></box></geometry>
           <material><ambient>0.6 0.6 0.6 1</ambient></material>
         </visual>
       </link>
     </model>
-    
+
+    <!-- 外墙：西 -->
     <model name="wall_west">
       <static>true</static>
-      <pose>-10 0 1 0 0 0</pose>
+      <pose>-5 0 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>0.2 14.2 2</size></box></geometry>
+          <geometry><box><size>0.2 7.2 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 14.2 2</size></box></geometry>
+          <geometry><box><size>0.2 7.2 2</size></box></geometry>
           <material><ambient>0.6 0.6 0.6 1</ambient></material>
         </visual>
       </link>
     </model>
-    
-     <model name="inner_wall_top">
+
+    <!-- 内墙：上段（y: 1.5 ~ 3.5），门洞 y: -0.5 ~ 1.5（宽2米） -->
+    <model name="inner_wall_top">
       <static>true</static>
-      <pose>0 4.5 1 0 0 0</pose>
+      <pose>0 2.5 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>0.2 5.0 2</size></box></geometry>
+          <geometry><box><size>0.2 2.0 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 5.0 2</size></box></geometry>
+          <geometry><box><size>0.2 2.0 2</size></box></geometry>
           <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
         </visual>
       </link>
     </model>
 
+    <!-- 内墙：下段（y: -3.5 ~ -0.5） -->
     <model name="inner_wall_bottom">
       <static>true</static>
-      <pose>0 -3.0 1 0 0 0</pose>
+      <pose>0 -2.0 1 0 0 0</pose>
       <link name="wall_link">
         <collision name="collision">
-          <geometry><box><size>0.2 8.0 2</size></box></geometry>
+          <geometry><box><size>0.2 3.0 2</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 8.0 2</size></box></geometry>
+          <geometry><box><size>0.2 3.0 2</size></box></geometry>
           <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
         </visual>
       </link>
     </model>
-    
+
+    <!-- 障碍物1：0.6m 立方体，房间A 西南（离西墙1.4m） -->
     <model name="obstacle_1">
       <static>true</static>
-      <pose>-6.0 -3.0 0.6 0 0 0</pose>
+      <pose>-3.2 -1.8 0.3 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 0.6</size></box></geometry>
@@ -107,34 +114,50 @@
         </visual>
       </link>
     </model>
-    
+
+    <!-- 障碍物2：圆柱 r0.4 h1.0，房间A 中部偏北（离北墙2.0m） -->
     <model name="obstacle_2">
       <static>true</static>
-      <pose>-3.5 -1.2 0.6 0 0 0</pose>
+      <pose>-2.0 1.0 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><cylinder><radius>0.5</radius><length>1.2</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry>
         </collision>
         <visual name="visual">
-          <geometry><cylinder><radius>0.5</radius><length>1.2</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry>
           <material><ambient>0.2 0.45 0.8 1</ambient><diffuse>0.2 0.45 0.8 1</diffuse></material>
         </visual>
       </link>
     </model>
-    
+
+    <!-- 障碍物3：1.0m 立方体，房间B（离东墙2.4m、南墙1.5m） -->
     <model name="obstacle_3">
       <static>true</static>
-      <pose>5.5 -2.5 0.4 0 0 0</pose>
+      <pose>2.0 -1.9 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>1.2 1.2 1.2</size></box></geometry>
+          <geometry><box><size>1.0 1.0 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>1.2 1.2 1.2</size></box></geometry>
+          <geometry><box><size>1.0 1.0 1.0</size></box></geometry>
           <material><ambient>0.9 0.6 0.15 1</ambient><diffuse>0.9 0.6 0.15 1</diffuse></material>
         </visual>
       </link>
+      
     </model>
-    
+    <!-- 障碍物4：0.4m 小立方体，房间B 东北（离东墙/北墙各1.5m） -->
+    <model name="obstacle_4">
+      <static>true</static>
+      <pose>3.2 1.7 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.5 0.8 0.4 1</ambient><diffuse>0.5 0.8 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
   </world>
 </sdf>
